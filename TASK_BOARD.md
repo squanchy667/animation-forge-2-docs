@@ -40,10 +40,10 @@
 
 | Task | Name | Status | Depends On | Blocks | Complexity | Agent |
 |------|------|--------|------------|--------|------------|-------|
-| T010 | Prompt Generator Engine | PENDING | T001 | T012, T014 | Medium | pipeline |
-| T011 | Character Bible Builder | PENDING | T001 | T012, T013 | Medium | pipeline |
-| T012 | Character Image Prompts + Import | PENDING | T010, T011 | T013 | Medium | pipeline |
-| T013 | Character Designer Flow | PENDING | T002, T003, T005, T011, T012 | T016 | Medium | cli |
+| T010 | Prompt Generator Engine | DONE | T001 | T012, T014 | Medium | pipeline |
+| T011 | Character Bible Builder | DONE | T001 | T012, T013 | Medium | pipeline |
+| T012 | Character Image Prompts + Import | DONE | T010, T011 | T013 | Medium | pipeline |
+| T013 | Character Designer Flow | DONE | T002, T003, T005, T011, T012 | T016 | Medium | cli |
 
 **Token Budget**: 12K per agent | **Handoff Overhead**: 2K
 **Parallel Groups**: [T010, T011] → [T012] → [T013]
