@@ -11,11 +11,11 @@
 
 | Task | Name | Status | Depends On | Blocks | Complexity | Agent |
 |------|------|--------|------------|--------|------------|-------|
-| T001 | Project Scaffold | PENDING | — | T002-T005 | Medium | scaffold |
-| T002 | Session Manager | PENDING | T001 | T009, T013, T016, T030 | Medium | pipeline |
-| T003 | CLI Skeleton | PENDING | T001 | T009, T013, T016, T020, T029 | Medium | cli |
-| T004 | Configuration System | PENDING | T001 | T006, T024, T025 | High | pipeline |
-| T005 | Rich UI Utilities | PENDING | T001 | T009, T013, T016, T020 | Low | scaffold |
+| T001 | Project Scaffold | DONE | — | T002-T005 | Medium | scaffold |
+| T002 | Session Manager | DONE | T001 | T009, T013, T016, T030 | Medium | pipeline |
+| T003 | CLI Skeleton | DONE | T001 | T009, T013, T016, T020, T029 | Medium | cli |
+| T004 | Configuration System | DONE | T001 | T006, T024, T025 | High | pipeline |
+| T005 | Rich UI Utilities | DONE | T001 | T009, T013, T016, T020 | Low | scaffold |
 
 **Token Budget**: 12K per agent | **Handoff Overhead**: 0K (first phase)
 **Parallel Groups**: [T001] → [T002, T003, T004, T005]
@@ -29,7 +29,7 @@
 | T006 | Game Type Registry | PENDING | T004 | T008, T014 | Medium | pipeline |
 | T007 | Game Research Module | PENDING | T001 | T009 | High | research |
 | T008 | GamePlan Schema & Generator | PENDING | T006 | T009, T014, T017 | High | pipeline |
-| T009 | Game Definition Interactive Flow | PENDING | T002, T003, T005, T007, T008 | T013 | Medium | cli |
+| T009 | Game Definition Interactive Flow | PENDING | T002, T003, T005, T007, T008 | — | Medium | cli |
 
 **Token Budget**: 12K per agent | **Handoff Overhead**: 1K
 **Parallel Groups**: [T006, T007] → [T008] → [T009]
@@ -40,10 +40,10 @@
 
 | Task | Name | Status | Depends On | Blocks | Complexity | Agent |
 |------|------|--------|------------|--------|------------|-------|
-| T010 | Grok API Client | PENDING | T001 | T012, T015 | High | api |
+| T010 | Prompt Generator Engine | PENDING | T001 | T012, T014 | Medium | pipeline |
 | T011 | Character Bible Builder | PENDING | T001 | T012, T013 | Medium | pipeline |
-| T012 | Reference Image Generator | PENDING | T010, T011 | T013, T015 | High | api |
-| T013 | Character Designer Interactive Flow | PENDING | T002, T003, T005, T009, T011, T012 | T016 | Medium | cli |
+| T012 | Character Image Prompts + Import | PENDING | T010, T011 | T013 | Medium | pipeline |
+| T013 | Character Designer Flow | PENDING | T002, T003, T005, T011, T012 | T016 | Medium | cli |
 
 **Token Budget**: 12K per agent | **Handoff Overhead**: 2K
 **Parallel Groups**: [T010, T011] → [T012] → [T013]
@@ -54,9 +54,9 @@
 
 | Task | Name | Status | Depends On | Blocks | Complexity | Agent |
 |------|------|--------|------------|--------|------------|-------|
-| T014 | Animation Prompt Engine | PENDING | T006, T008 | T015 | High | pipeline |
-| T015 | Video Generation Orchestrator | PENDING | T010, T014 | T016 | High | api |
-| T016 | Video Generation Interactive Flow | PENDING | T002, T003, T005, T013, T015 | T017 | Medium | cli |
+| T014 | Animation Prompt Engine | PENDING | T010, T008 | T016 | High | pipeline |
+| T015 | Video Import Manager | PENDING | T014 | T016 | Medium | pipeline |
+| T016 | Animation Prompt Display + Video Import Flow | PENDING | T002, T003, T005, T013, T014, T015 | T017 | Medium | cli |
 
 **Token Budget**: 12K per agent | **Handoff Overhead**: 3K
 **Parallel Groups**: [T014] → [T015] → [T016]
@@ -125,13 +125,13 @@
 |-------|-------|-------|------|--------|-----|-------------|
 | 1 | Foundation | 5 | 1 | 3 | 1 | 35K |
 | 2 | Game Definition | 4 | 2 | 2 | 0 | 38K |
-| 3 | Character Designer | 4 | 2 | 2 | 0 | 38K |
-| 4 | Video Generation | 3 | 2 | 1 | 0 | 32K |
+| 3 | Character Designer | 4 | 0 | 4 | 0 | 32K |
+| 4 | Video Generation | 3 | 1 | 2 | 0 | 28K |
 | 5 | Processing Pipeline | 4 | 1 | 3 | 0 | 34K |
 | 6 | Game Refinement | 4 | 4 | 0 | 0 | 44K |
 | 7 | Export & Package | 4 | 0 | 2 | 2 | 26K |
 | 8 | Integration & Polish | 4 | 2 | 2 | 0 | 38K |
-| **Total** | | **32** | **14** | **14** | **4** | **~285K** |
+| **Total** | | **32** | **11** | **17** | **4** | **~275K** |
 
 **Budget per task complexity**: Low=5K, Medium=8K, High=12K
 **Handoff overhead**: +1K per previous phase
