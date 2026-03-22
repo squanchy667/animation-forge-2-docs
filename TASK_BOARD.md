@@ -67,10 +67,10 @@
 
 | Task | Name | Status | Depends On | Blocks | Complexity | Agent |
 |------|------|--------|------------|--------|------------|-------|
-| T017 | Frame Extraction | PENDING | T008, T016 | T018 | Medium | pipeline |
-| T018 | Background Removal + 3-Layer Cleanup | PENDING | T017 | T019 | High | pipeline |
-| T019 | Segmentation | PENDING | T018 | T021 | Medium | pipeline |
-| T020 | Pipeline Phase Integration | PENDING | T003, T005, T017, T018, T019 | T029 | Medium | cli |
+| T017 | Frame Extraction | DONE | T008, T016 | T018 | Medium | pipeline |
+| T018 | Background Removal + 3-Layer Cleanup | DONE | T017 | T019 | High | pipeline |
+| T019 | Segmentation | DONE | T018 | T021 | Medium | pipeline |
+| T020 | Pipeline Phase Integration | DONE | T003, T005, T017, T018, T019 | T029 | Medium | cli |
 
 **Token Budget**: 12K per agent | **Handoff Overhead**: 4K
 **Parallel Groups**: [T017] → [T018] → [T019] → [T020]
@@ -81,10 +81,10 @@
 
 | Task | Name | Status | Depends On | Blocks | Complexity | Agent |
 |------|------|--------|------------|--------|------------|-------|
-| T021 | Global BBox + Motion Analysis Utils | PENDING | T019 | T022, T023 | High | pipeline |
-| T022 | Motion-Aware Keypose Selection | PENDING | T021 | T024 | High | pipeline |
-| T023 | Per-Frame Cleanup Pipeline | PENDING | T021 | T024 | High | pipeline |
-| T024 | Refinement Orchestrator + Profiles | PENDING | T004, T022, T023 | T025, T029 | High | pipeline |
+| T021 | Global BBox + Motion Analysis Utils | DONE | T019 | T022, T023 | High | pipeline |
+| T022 | Motion-Aware Keypose Selection | DONE | T021 | T024 | High | pipeline |
+| T023 | Per-Frame Cleanup Pipeline | DONE | T021 | T024 | High | pipeline |
+| T024 | Refinement Orchestrator + Profiles | DONE | T004, T022, T023 | T025, T029 | High | pipeline |
 
 **Token Budget**: 12K per agent | **Handoff Overhead**: 5K
 **Parallel Groups**: [T021] → [T022, T023] → [T024]
@@ -95,10 +95,10 @@
 
 | Task | Name | Status | Depends On | Blocks | Complexity | Agent |
 |------|------|--------|------------|--------|------------|-------|
-| T025 | Spritesheet Packer | PENDING | T004, T024 | T028 | Medium | pipeline |
-| T026 | Unity AnimatorController + C# Export | PENDING | T001 | T028 | Medium | unity |
-| T027 | Metadata + Import Guide Generator | PENDING | T001 | T028 | Low | unity |
-| T028 | ZIP Package Assembly | PENDING | T025, T026, T027 | T029 | Low | pipeline |
+| T025 | Spritesheet Packer | DONE | T004, T024 | T028 | Medium | pipeline |
+| T026 | Unity AnimatorController + C# Export | DONE | T001 | T028 | Medium | unity |
+| T027 | Metadata + Import Guide Generator | DONE | T001 | T028 | Low | unity |
+| T028 | ZIP Package Assembly | DONE | T025, T026, T027 | T029 | Low | pipeline |
 
 **Token Budget**: 12K per agent | **Handoff Overhead**: 6K
 **Parallel Groups**: [T025, T026, T027] → [T028]
@@ -109,10 +109,10 @@
 
 | Task | Name | Status | Depends On | Blocks | Complexity | Agent |
 |------|------|--------|------------|--------|------------|-------|
-| T029 | Full Pipeline Orchestration | PENDING | T003, T020, T024, T028 | T032 | High | cli |
-| T030 | Resume/Interrupt Support | PENDING | T002, T029 | T032 | Medium | pipeline |
-| T031 | Error Recovery + Non-Fatal Behavior | PENDING | T029 | T032 | Medium | pipeline |
-| T032 | End-to-End Validation | PENDING | T029, T030, T031 | — | High | integration |
+| T029 | Full Pipeline Orchestration | DONE | T003, T020, T024, T028 | T032 | High | cli |
+| T030 | Resume/Interrupt Support | DONE | T002, T029 | T032 | Medium | pipeline |
+| T031 | Error Recovery + Non-Fatal Behavior | DONE | T029 | T032 | Medium | pipeline |
+| T032 | End-to-End Validation | DONE | T029, T030, T031 | — | High | integration |
 
 **Token Budget**: 12K per agent | **Handoff Overhead**: 7K
 **Parallel Groups**: [T029] → [T030, T031] → [T032]
