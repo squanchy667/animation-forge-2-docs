@@ -54,9 +54,9 @@
 
 | Task | Name | Status | Depends On | Blocks | Complexity | Agent |
 |------|------|--------|------------|--------|------------|-------|
-| T014 | Animation Prompt Engine | PENDING | T010, T008 | T016 | High | pipeline |
-| T015 | Video Import Manager | PENDING | T014 | T016 | Medium | pipeline |
-| T016 | Animation Prompt Display + Video Import Flow | PENDING | T002, T003, T005, T013, T014, T015 | T017 | Medium | cli |
+| T014 | Animation Prompt Engine | DONE | T010, T008 | T016 | High | pipeline |
+| T015 | Video Import Manager | DONE | T014 | T016 | Medium | pipeline |
+| T016 | Animation Prompt Display + Video Import Flow | DONE | T002, T003, T005, T013, T014, T015 | T017 | Medium | cli |
 
 **Token Budget**: 12K per agent | **Handoff Overhead**: 3K
 **Parallel Groups**: [T014] → [T015] → [T016]
