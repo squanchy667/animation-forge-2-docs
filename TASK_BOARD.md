@@ -26,10 +26,10 @@
 
 | Task | Name | Status | Depends On | Blocks | Complexity | Agent |
 |------|------|--------|------------|--------|------------|-------|
-| T006 | Game Type Registry | PENDING | T004 | T008, T014 | Medium | pipeline |
-| T007 | Game Research Module | PENDING | T001 | T009 | High | research |
-| T008 | GamePlan Schema & Generator | PENDING | T006 | T009, T014, T017 | High | pipeline |
-| T009 | Game Definition Interactive Flow | PENDING | T002, T003, T005, T007, T008 | — | Medium | cli |
+| T006 | Game Type Registry | DONE | T004 | T008, T014 | Medium | pipeline |
+| T007 | Game Research Module | DONE | T001 | T009 | High | research |
+| T008 | GamePlan Schema & Generator | DONE | T006 | T009, T014, T017 | High | pipeline |
+| T009 | Game Definition Interactive Flow | DONE | T002, T003, T005, T007, T008 | — | Medium | cli |
 
 **Token Budget**: 12K per agent | **Handoff Overhead**: 1K
 **Parallel Groups**: [T006, T007] → [T008] → [T009]
