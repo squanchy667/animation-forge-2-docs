@@ -16,7 +16,7 @@ Transform AnimationForge from a video-processing pipeline into a **complete game
 │         │         │         │         │ Refine → Export  │
 ├─────────┴─────────┴─────────┴─────────┴─────────────────┤
 │                    Shared Infrastructure                  │
-│  session.py │ grok_api.py │ motion.py │ game_research.py │
+│  session.py │ prompts/    │ motion.py │ game_research.py │
 ├──────────────────────────────────────────────────────────┤
 │                    Configuration Layer                    │
 │  game_types/ │ refinement_profiles/ │ prompt_templates/  │
@@ -30,8 +30,8 @@ Transform AnimationForge from a video-processing pipeline into a **complete game
 | Language | Python 3.10+ | Type hints, pathlib, dataclasses |
 | CLI | Click 8.1+ | Commands, options, argument parsing |
 | Terminal UI | Rich 13+ | Progress bars, tables, panels, styled output |
-| AI Images | Grok API (grok-imagine-image-pro) | Character reference image generation |
-| AI Video | Grok API (grok-imagine-video) | Animation video generation |
+| AI Images | Grok (via web UI) | Character reference image generation (user copies prompts) |
+| AI Video | Grok (via web UI) | Animation video generation (user copies prompts) |
 | AI Research | Anthropic Claude API | Game research, vision analysis |
 | BG Removal | rembg 2.0+ (isnet-anime) | Subject isolation from AI video |
 | Image | Pillow 10+, numpy, scipy | Frame processing, cleanup, packing |
@@ -95,8 +95,8 @@ Transform AnimationForge from a video-processing pipeline into a **complete game
 |-------|-------|-------|-----------------|
 | 1 | Foundation | T001-T005 | Project scaffold, session, CLI, config, Rich UI |
 | 2 | Game Definition | T006-T009 | Game type registry, research module, GamePlan generator |
-| 3 | Character Designer | T010-T013 | Grok image API, character bible, reference image gen |
-| 4 | Video Generation | T014-T016 | Prompt engine, batch video gen orchestrator |
+| 3 | Character Designer | T010-T013 | Prompt generator, character bible, image prompts + import |
+| 4 | Video Generation | T014-T016 | Animation prompt engine, video import manager |
 | 5 | Processing Pipeline | T017-T020 | Frame extraction, BG removal, segmentation |
 | 6 | Game Refinement | T021-T024 | BBox, keypose selection, cleanup, refinement profiles |
 | 7 | Export & Package | T025-T028 | Spritesheets, Unity export, metadata, ZIP |
@@ -123,23 +123,28 @@ These are not aspirational — they are **proven patterns** from AnimationForge 
 13. **Never-crash pipeline** — Per-phase try/catch with meaningful fallbacks; always produce output
 14. **pathlib.Path everywhere** — Never string concatenation for file paths
 
-## Grok API Integration
+## Grok Integration (Manual via Web UI)
 
-### Image Generation
-- Model: `grok-imagine-image-pro` ($0.07/image, 30 RPM)
-- Resolution: 2k, aspect ratio: 3:4 for character reference
-- Character consistency: Character Bible approach (verbatim description reuse)
-- No native transparency — prompt for "solid bright green background" or "plain white background"
+AnimationForge v2 does NOT call the Grok API directly. Instead, it generates optimized prompts that the user copies into Grok's web UI to generate images and videos manually. The user then provides the resulting files back to the pipeline.
 
-### Video Generation
-- Model: `grok-imagine-video` ($0.05/sec, 60 RPM)
-- Duration: 5-10 seconds per animation
-- Resolution: 720p
-- Async polling: POST → poll GET until status "done"
-- Image-to-video: upload character reference → animate with motion prompt
-- No native green screen — prompt for "solid bright green background"
+### Workflow
+1. **Prompt Generation**: The tool builds optimized prompts based on CharacterBible and GamePlan
+2. **Display**: Prompts are shown in copy-friendly Rich panels
+3. **Manual Generation**: User copies prompts into Grok's web UI and generates images/videos
+4. **File Import**: User provides the resulting files back to the pipeline via file paths or directory
 
-### Prompt Structure
-- Images: `Medium > Subject > Wardrobe > Environment > Lighting > Camera`
-- Videos: `Subject + Motion + Scene + Shot/Style`
-- Negative prompts do NOT work — describe what you want, not what you don't want
+### Image Prompts
+- For character reference images (front, side, action poses)
+- Character consistency via Character Bible (verbatim description reuse)
+- Always include "solid bright green background" for background removal pipeline
+
+### Video Prompts
+- For animation videos (one per animation type)
+- Duration recommendations: 5s (simple), 8s (medium), 10s (complex)
+- Always include "solid bright green background" and "no camera movement, fixed camera angle"
+
+### Prompt Best Practices
+- Structure: `Medium > Subject > Wardrobe > Environment > Lighting > Camera`
+- Negative prompts do NOT work in Grok — always describe what you want, never what you don't want
+- Character bible description inserted verbatim in every prompt for visual consistency
+- Genre-aware templates: platformer (side view), top-down RPG (3/4 view), card/battler (front facing)

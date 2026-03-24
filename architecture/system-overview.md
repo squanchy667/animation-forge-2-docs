@@ -15,8 +15,8 @@
 │                      Shared Infrastructure                        │
 │                                                                   │
 │  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌────────────┐ │
-│  │ grok_api.py │ │ vision.py   │ │ motion.py   │ │ session.py │ │
-│  │ Image+Video │ │ Claude API  │ │ Pose+Motion │ │ Persistence│ │
+│  │ prompts/    │ │ vision.py   │ │ motion.py   │ │ session.py │ │
+│  │ PromptGen   │ │ Claude API  │ │ Pose+Motion │ │ Persistence│ │
 │  └─────────────┘ └─────────────┘ └─────────────┘ └────────────┘ │
 │  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌────────────┐ │
 │  │ research.py │ │spritesheet  │ │unity_export │ │ ui.py      │ │
@@ -38,14 +38,14 @@
 |--------|------|---------|
 | CLI | `main.py` | Click commands, pipeline orchestration, Rich output |
 | Game Definition | `phases/p0_game_def.py` | Genre selection, research, GamePlan generation |
-| Character Designer | `phases/p1_character.py` | Bible builder, reference image generation |
-| Video Generator | `phases/p2_video_gen.py` | Prompt engine, batch video generation |
+| Character Designer | `phases/p1_character.py` | Bible builder, image prompt display + import |
+| Video Generator | `phases/p2_video_gen.py` | Animation prompt display + video import |
 | Frame Extraction | `phases/p3_extract.py` | ffmpeg frame extraction |
 | BG Removal | `phases/p4_bg_removal.py` | rembg + fallback + 3-layer cleanup |
 | Segmentation | `phases/p5_segment.py` | Video→animation mapping, action range detection |
 | Refinement | `phases/p6_refine.py` | BBox, keypose selection, cleanup, alignment |
 | Export | `phases/p7_export.py` | Spritesheets, Unity files, metadata, ZIP |
-| Grok API | `utils/grok_api.py` | Image + video generation via xai_sdk |
+| Prompt Engine | `prompts/engine.py` | Optimized Grok prompt generation (no API calls) |
 | Vision | `utils/vision.py` | Claude API for research + frame analysis |
 | Motion | `utils/motion.py` | Pose signatures, motion scoring, action detection |
 | Session | `utils/session.py` | JSON persistence, interrupt/resume |
@@ -60,9 +60,9 @@
 ```
 User Input → Game Definition → GamePlan (JSON)
                                     ↓
-User Input → Character Bible → Grok Images → Reference Image
+User Input → Character Bible → Image Prompts → [User generates in Grok] → Reference Image
                                     ↓
-GamePlan + Reference → Grok Video Prompts → Grok Videos (.mp4)
+GamePlan + Reference → Video Prompts → [User generates in Grok] → Videos (.mp4)
                                     ↓
 Videos → ffmpeg → Raw Frames → rembg → NoBG Frames
                                     ↓

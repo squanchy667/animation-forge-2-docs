@@ -9,7 +9,7 @@
 - **Branch**: feat/T032-end-to-end-validation
 
 ## Objective
-Build a comprehensive validation suite that tests the full pipeline flow for all three game types, verifying session persistence, artifact integrity, and output correctness using dry-run mode with test fixtures instead of live API calls.
+Build a comprehensive validation suite that tests the full pipeline flow for all three game types, verifying session persistence, artifact integrity, and output correctness using dry-run mode with test fixture videos instead of requiring user-provided files.
 
 ## Requirements
 - **Validation suite for all 3 game types**:
@@ -24,10 +24,10 @@ Build a comprehensive validation suite that tests the full pipeline flow for all
   - **Spritesheet validity**: correct grid layout (columns × rows ≥ frame_count), no fully-transparent non-trailing cells (empty cells only in the last row's tail)
   - **ZIP integrity**: open ZIP with `zipfile.ZipFile`, verify all expected files are present per the spec structure, verify no extra unexpected files
   - **Metadata accuracy**: `metadata.json` animation entries match actual spritesheet properties (frame count, columns, rows, cell size)
-  - **Cost tracking**: accumulated cost across phases matches sum of per-phase costs in session
+  - **Prompt generation**: image and video prompts generated correctly per game type
   - **Import guide**: `IMPORT_GUIDE.md` contains correct cell sizes and animation table matching metadata
-- **`--dry-run` flag**: use sample test videos instead of calling Grok API
-  - Phases 0-2 load pre-built fixtures instead of calling AI APIs
+- **`--dry-run` flag**: use sample test videos instead of requiring user-provided files
+  - Phases 0-2 load pre-built fixtures instead of requiring interactive input
   - Fixture data: pre-generated session config, character bible, and sample video files
   - Processing phases (3-7) run normally on the fixture videos
 - **Test fixtures** in `tests/fixtures/`:
@@ -87,7 +87,7 @@ Build a comprehensive validation suite that tests the full pipeline flow for all
 - Canvas consistency check confirms uniform dimensions within each animation set
 - Spritesheet grid layout is correct (no misaligned cells, empty cells only at end)
 - ZIP integrity check confirms all expected files present with correct internal structure
-- Cost tracking accumulates correctly (sum of per-phase costs equals total)
+- Prompt generation produces correct templates per game type
 - `validation_report.json` is generated with pass/fail per check and summary counts
 - Test fixtures are generated programmatically (no binary files checked into git)
 - `animation-forge validate --dry-run --all` runs the full suite and exits with code 0 on success, 1 on failure

@@ -18,7 +18,7 @@
 
 - Never crash silently — use `rich.console.Console().print_exception()`
 - Per-phase try/except with meaningful fallback behavior
-- Optional deps (`rembg`, `anthropic`, `xai_sdk`) always in try/except import
+- Optional deps (`rembg`, `anthropic`) always in try/except import
 - Log errors to `error_log.json` in session directory
 
 ## Imports

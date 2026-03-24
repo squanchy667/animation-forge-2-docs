@@ -5,9 +5,8 @@
 | Agent | Model | Role | Tasks |
 |-------|-------|------|-------|
 | scaffold | haiku | Project structure, boilerplate, config files | T001, T005 |
-| pipeline | sonnet | Core pipeline phases, data processing, algorithms | T002, T004, T006, T008, T011, T014, T017, T018, T019, T021, T022, T023, T024, T025, T028, T030, T031 |
+| pipeline | sonnet | Core pipeline phases, data processing, algorithms | T002, T004, T006, T008, T010, T011, T012, T014, T015, T017, T018, T019, T021, T022, T023, T024, T025, T028, T030, T031 |
 | cli | sonnet | Click commands, Rich UI, interactive flows | T003, T009, T013, T016, T020, T029 |
-| api | sonnet | Grok API integration, async polling, error handling | T010, T012, T015 |
 | research | opus | Game research module (web search + Claude analysis) | T007 |
 | unity | sonnet | AnimatorController, C# code generation | T026, T027 |
 | integration | sonnet | End-to-end testing, cross-phase validation | T032 |
@@ -17,7 +16,7 @@
 | Model | Agents | Count | Reasoning |
 |-------|--------|-------|-----------|
 | haiku | scaffold | 1 | Boilerplate/structure tasks, low complexity |
-| sonnet | pipeline, cli, api, unity, integration | 5 | Core logic, API integration, complex flows |
+| sonnet | pipeline, cli, unity, integration | 4 | Core logic, prompt generation, complex flows |
 | opus | research | 1 | Web research requires deep reasoning + synthesis |
 
 ## Batch Execution Plan
@@ -37,16 +36,16 @@ Batch 2.3: [T009]          ← Interactive flow wires everything
 
 ### Phase 3 — Character Designer
 ```
-Batch 3.1: [T010, T011]    ← API client + bible builder in parallel
-Batch 3.2: [T012]          ← Image gen needs both
+Batch 3.1: [T010, T011]    ← Prompt engine + bible builder in parallel
+Batch 3.2: [T012]          ← Image prompts + import needs both
 Batch 3.3: [T013]          ← Interactive flow wires everything
 ```
 
 ### Phase 4 — Animation Video Generation
 ```
-Batch 4.1: [T014]          ← Prompt engine first
-Batch 4.2: [T015]          ← Video orchestrator needs prompts + API client
-Batch 4.3: [T016]          ← Interactive flow
+Batch 4.1: [T014]          ← Animation prompt engine first
+Batch 4.2: [T015]          ← Video import manager needs prompt plan
+Batch 4.3: [T016]          ← Interactive flow (prompt display + video import)
 ```
 
 ### Phase 5 — Processing Pipeline
@@ -85,8 +84,8 @@ Batch 8.3: [T032]          ← E2E validation last
 |-------|----------|----------|-----|-----|----------|-------|-------------|
 | 1 | T001, T005 | T002, T004 | T003 | | | | |
 | 2 | | T006, T008 | T009 | | T007 | | |
-| 3 | | T011 | T013 | T010, T012 | | | |
-| 4 | | T014 | T016 | T015 | | | |
+| 3 | | T010, T011, T012 | T013 | | | | |
+| 4 | | T014, T015 | T016 | | | | |
 | 5 | | T017, T018, T019 | T020 | | | | |
 | 6 | | T021-T024 | | | | | |
 | 7 | | T025, T028 | | | | T026, T027 | |

@@ -9,7 +9,7 @@
 - **Branch**: feat/T011-character-bible-builder
 
 ## Objective
-Build an interactive character concept builder that produces a `CharacterBible` dataclass — the single source of truth for all character attributes — with a bible-to-prompt method that converts the bible into a verbatim description string reused across ALL image and video prompts for visual consistency.
+Build an interactive character concept builder that produces a `CharacterBible` dataclass — the single source of truth for all character attributes — with a bible-to-prompt method that converts the bible into a verbatim description string reused across ALL image and video prompts for visual consistency. The output prompts are displayed for the user to copy into Grok's web UI manually.
 
 ## Requirements
 - `CharacterBible` dataclass with fields:
@@ -36,6 +36,7 @@ Build an interactive character concept builder that produces a `CharacterBible` 
 - JSON serialization: use `dataclasses.asdict()` for export, custom `from_dict()` classmethod for import
 - Keep the prompt string under ~200 words to leave room for animation/view-specific suffixes
 - Distinguishing marks are optional but improve cross-prompt consistency significantly
+- The bible is used purely as input to the prompt generator engine (T010) — no API calls originate from this module
 
 ## Acceptance Criteria
 - [ ] `CharacterBible` dataclass contains all specified fields with type hints
@@ -44,6 +45,7 @@ Build an interactive character concept builder that produces a `CharacterBible` 
 - [ ] Serialization round-trips: `from_dict(asdict(bible))` produces equivalent object
 - [ ] `character_bible.json` is saved to and loaded from session directory correctly
 - [ ] Required field validation raises clear errors on empty/missing values
+- [ ] No API calls, no network dependencies anywhere in this module
 
 ## Files
 - `animation_forge/character/bible.py` — `CharacterBible` and nested dataclasses

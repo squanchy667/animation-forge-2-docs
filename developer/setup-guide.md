@@ -4,8 +4,8 @@
 
 - Python 3.10+
 - ffmpeg + ffprobe (system install)
-- Grok API key (XAI_API_KEY)
 - Anthropic API key (ANTHROPIC_API_KEY) — optional, for game research + vision
+- Grok account (web UI) — for manually generating character images and animation videos
 
 ## Installation
 
@@ -19,7 +19,6 @@ pip install -e .
 ## Environment Variables
 
 ```bash
-export XAI_API_KEY="your-xai-api-key"        # Required for image/video generation
 export ANTHROPIC_API_KEY="your-anthropic-key"  # Optional for game research
 ```
 

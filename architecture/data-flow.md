@@ -7,11 +7,11 @@ output/session_{character}/
 ├── session_config.json              ← Full pipeline state (resumable)
 ├── game_plan.json                   ← Animation requirements
 ├── character_bible.json             ← Character description for consistency
-├── references/                      ← Grok-generated character images
+├── references/                      ← User-provided character reference images
 │   ├── front_001.png ... front_004.png
 │   ├── action_001.png ... action_004.png
 │   └── selected_reference.png       ← User's chosen reference
-├── videos/                          ← Grok-generated animation videos
+├── videos/                          ← User-provided animation videos (generated in Grok web UI)
 │   ├── idle.mp4
 │   ├── walk.mp4
 │   └── ...
@@ -38,8 +38,8 @@ output/session_{character}/
 | Phase | Input | Output | Session Keys Updated |
 |-------|-------|--------|---------------------|
 | 0 — Game Def | User input (genre, inspiration) | `game_plan.json` | `game_plan`, `game_type` |
-| 1 — Character | User input (concept) | `character_bible.json`, `references/` | `character_bible`, `primary_reference` |
-| 2 — Video Gen | GamePlan + reference image | `videos/`, `video_manifest.json` | `videos`, `video_manifest`, `total_cost` |
+| 1 — Character | User input (concept) + imported images | `character_bible.json`, `references/`, `prompts/image_prompts.json` | `character_bible`, `primary_reference` |
+| 2 — Video Gen | GamePlan + user-imported videos | `videos/`, `video_manifest.json`, `prompt_plan.json` | `videos`, `video_manifest` |
 | 3 — Extract | Videos (.mp4) | `frames/raw/{anim}/` | `raw_frames`, `extraction_meta` |
 | 4 — BG Remove | Raw frames | `frames/nobg/{anim}/` | `nobg_frames`, `bg_method_used` |
 | 5 — Segment | NoBG frames + GamePlan | `frames/segmented/{anim}/` | `animation_map` |
@@ -50,9 +50,10 @@ output/session_{character}/
 
 All frames: `frame_0001.png` (1-indexed, 4-digit zero-padded)
 
-## Cost Tracking
+## External Generation Workflow
 
-Accumulated in session across phases:
-- Image generation: count × $0.07 (grok-imagine-image-pro)
-- Video generation: total_seconds × $0.05 (grok-imagine-video)
-- Displayed after each AI phase and in final summary
+Image and video generation happens outside the pipeline:
+1. Tool generates optimized prompts and displays them in Rich panels
+2. User copies prompts into Grok's web UI and generates images/videos
+3. User provides file paths back to the pipeline for import and validation
+4. Pipeline processes imported files through the remaining phases

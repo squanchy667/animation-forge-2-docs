@@ -5,8 +5,8 @@
 | Language | Python | 3.10+ | Type hints, pathlib, dataclasses |
 | CLI | Click | 8.1+ | Commands, options, argument parsing |
 | Terminal UI | Rich | 13+ | Progress bars, tables, panels, styled output |
-| AI Images | Grok API | grok-imagine-image-pro | Character reference image generation |
-| AI Video | Grok API | grok-imagine-video | Animation video generation (720p) |
+| AI Images | Grok (web UI) | — | Character reference images (user generates via prompts) |
+| AI Video | Grok (web UI) | — | Animation videos (user generates via prompts) |
 | AI Research | Anthropic Claude | claude-sonnet-4-6 | Game research + vision analysis |
 | BG Removal | rembg | 2.0+ | isnet-anime model, subject isolation |
 | Image Processing | Pillow | 10+ | Frame manipulation, spritesheets |

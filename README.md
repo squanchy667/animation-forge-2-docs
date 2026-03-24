@@ -4,13 +4,13 @@ End-to-end AI-powered game animation studio that converts a game concept into Un
 
 ## Vision
 
-AnimationForge v2 takes you from "I'm making a platformer inspired by Hollow Knight" to a complete set of Unity-ready spritesheets — automatically. It orchestrates Grok's image and video generation APIs with an intelligent processing pipeline built on battle-tested techniques from v1.
+AnimationForge v2 takes you from "I'm making a platformer inspired by Hollow Knight" to a complete set of Unity-ready spritesheets. It generates optimized Grok prompts for you to create images and videos in Grok's web UI, then processes the results through an intelligent pipeline built on battle-tested techniques from v1.
 
 ## How It Works
 
 1. **Describe your game** — Pick a genre, name an inspiration game, the system researches animation specs
-2. **Design your character** — Interactive concept builder generates Grok image prompts, produces reference art
-3. **Generate animations** — For each required animation, generates optimized video prompts and calls Grok
+2. **Design your character** — Interactive concept builder generates Grok image prompts for you to copy into Grok's web UI, then import your reference art
+3. **Generate animations** — Generates optimized video prompts for each animation; you create videos in Grok and import them back
 4. **Process & refine** — Extracts frames, removes backgrounds, selects keyposes, applies game-specific refinement
 5. **Export for Unity** — Produces spritesheets, AnimatorController, C# helpers, and a ZIP package
 
@@ -26,7 +26,7 @@ AnimationForge v2 takes you from "I'm making a platformer inspired by Hollow Kni
 
 - **Language**: Python 3.10+
 - **CLI**: Click + Rich
-- **AI Generation**: Grok API (xai_sdk) — images + video
+- **AI Generation**: Grok (via web UI) — optimized prompts generated, user creates images + videos manually
 - **AI Analysis**: Anthropic Claude API — game research + vision
 - **Image Processing**: Pillow, numpy, scipy, rembg
 - **Video Processing**: ffmpeg / ffprobe

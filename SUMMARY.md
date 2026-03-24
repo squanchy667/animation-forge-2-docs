@@ -49,16 +49,16 @@
 
 ### Phase 3 — Character Designer
 
-* [T010 — Grok API Client](tasks/phase-3/T010-grok-api-client.md)
+* [T010 — Prompt Generator Engine](tasks/phase-3/T010-prompt-generator-engine.md)
 * [T011 — Character Bible Builder](tasks/phase-3/T011-character-bible-builder.md)
-* [T012 — Reference Image Generator](tasks/phase-3/T012-reference-image-generator.md)
+* [T012 — Character Image Prompts + Import](tasks/phase-3/T012-character-image-prompts-import.md)
 * [T013 — Character Designer Flow](tasks/phase-3/T013-character-designer-flow.md)
 
 ### Phase 4 — Animation Video Generation
 
 * [T014 — Animation Prompt Engine](tasks/phase-4/T014-animation-prompt-engine.md)
-* [T015 — Video Generation Orchestrator](tasks/phase-4/T015-video-generation-orchestrator.md)
-* [T016 — Video Generation Flow](tasks/phase-4/T016-video-generation-flow.md)
+* [T015 — Video Import Manager](tasks/phase-4/T015-video-import-manager.md)
+* [T016 — Animation Prompt Display + Video Import Flow](tasks/phase-4/T016-animation-prompt-display-video-import-flow.md)
 
 ### Phase 5 — Processing Pipeline
 

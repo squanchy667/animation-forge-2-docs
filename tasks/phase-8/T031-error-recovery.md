@@ -18,16 +18,16 @@ Implement never-crash pipeline behavior with per-phase error boundaries, specifi
   - Failed phases never lose previous phase results — session is saved before and after each phase
   - Non-interactive mode (`--no-prompt`): default to skip on failure, log the error
 - **Specific recovery strategies**:
-  - **Grok API failures**: retry with exponential backoff (1s, 2s, 4s, 8s, max 3 retries per call), skip individual animations on persistent failure (don't fail the entire phase for one bad animation)
+  - **Video import failures**: if provided video file is corrupted or invalid, warn and skip that animation (don't fail the entire phase for one bad file)
   - **rembg model download failure**: cascade to fallback models (`u2net` → `u2netp` → `isnet-general-use`), if all fail fall back to numpy-based simple background subtraction
   - **ffmpeg errors**: check video file integrity with ffprobe before extraction, re-download video if possible (session stores video URLs), skip corrupted videos with warning
   - **Disk space**: check available disk space before frame extraction phase (estimate: n_videos × duration × fps × frame_size), warn if less than 2x estimated space available, abort if less than 1x
-  - **Network failures**: detect offline mode (attempt a lightweight connectivity check), skip AI-dependent phases (0, 1, 2) in offline mode, allow processing phases (3-7) to continue
+  - **Network failures**: detect offline mode (attempt a lightweight connectivity check), skip research-dependent phases in offline mode, allow processing phases to continue (image/video generation is manual via Grok web UI)
   - **Memory**: catch `MemoryError` during image processing, reduce batch size and retry
 - **Partial results handling**:
   - If N out of M animations succeed, package the N successful ones
   - Note missing animations in `metadata.json` under a `missing_animations` field with failure reasons
-  - Display a partial results summary: "Completed 10/12 animations (walk and cast failed: Grok API timeout)"
+  - Display a partial results summary: "Completed 10/12 animations (walk and cast skipped: video not provided)"
 - **Error log**: save all errors to `session/error_log.json` as a list of entries:
   ```json
   {
@@ -45,7 +45,7 @@ Implement never-crash pipeline behavior with per-phase error boundaries, specifi
 
 ## Implementation Notes
 - Implement a `phase_error_boundary` decorator/context manager that wraps phase execution with the try/except + save + prompt logic
-- The retry logic for Grok API should be in the API client (T010), but this task adds the orchestrator-level retry/skip/abort wrapper
+- The prompt generator engine (T010) has no API calls, so retry logic here focuses on file import validation, ffmpeg operations, and processing phases
 - Disk space check: `shutil.disk_usage(output_path)` returns `(total, used, free)` — compare `free` against estimate
 - Network check: `httpx.get("https://httpbin.org/status/200", timeout=5)` — quick and reliable
 - Offline mode should be stored in session so resume knows to skip AI phases
@@ -56,7 +56,7 @@ Implement never-crash pipeline behavior with per-phase error boundaries, specifi
 
 ## Acceptance Criteria
 - Pipeline never crashes to an unhandled exception — all phases are wrapped in error boundaries
-- Grok API failures retry with exponential backoff up to 3 times before offering skip
+- Video import failures on individual files warn and offer skip
 - rembg model failure cascades through fallback models
 - ffmpeg errors on individual videos don't crash the extraction phase
 - Disk space warning appears when space is low, abort when critically low

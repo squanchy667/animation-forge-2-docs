@@ -2,7 +2,7 @@
 
 ## Strategy
 
-- **Dry-run mode** (`--dry-run`): Uses test fixture videos instead of calling Grok API
+- **Dry-run mode** (`--dry-run`): Uses test fixture videos instead of requiring user-provided files
 - **Per-phase validation**: Each phase verifies its own output before proceeding
 - **E2E validation suite**: Tests all 3 game types end-to-end (T032)
 
@@ -11,7 +11,7 @@
 | Type | Scope | When |
 |------|-------|------|
 | Config validation | Game types, refinement profiles load correctly | Phase 1 |
-| API client tests | Grok image/video calls with mock responses | Phase 3-4 |
+| Prompt generation tests | Image + video prompt correctness per genre | Phase 3-4 |
 | Pipeline tests | Frame extraction, BG removal, segmentation with fixture videos | Phase 5 |
 | Refinement tests | Frame counts match targets, canvas dimensions correct | Phase 6 |
 | Export tests | Spritesheet grid valid, ZIP contains all files | Phase 7 |
@@ -25,7 +25,7 @@
 4. AnimatorController references only existing animations
 5. ZIP contains all expected files
 6. Session persistence: interrupt + resume produces same output
-7. Cost tracking accumulates correctly
+7. Prompt generation produces correct templates per genre
 8. Error recovery: partial failure produces partial output
 9. All 3 game types produce valid output
 

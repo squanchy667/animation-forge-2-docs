@@ -15,7 +15,7 @@ Wire all pipeline phases into a single `run` command that orchestrates the full 
 - Implement the `run` command as the primary entry point, executing phases in order:
   - **Phase 0**: Game Definition (T009) — game type selection, research, game plan
   - **Phase 1**: Character Designer (T013) — character bible, reference images
-  - **Phase 2**: Video Generation (T016) — animation videos via Grok API
+  - **Phase 2**: Video Generation (T016) — animation prompt display + video import
   - **Phase 3**: Frame Extraction (T017) — ffmpeg frame extraction with 4-frame skip
   - **Phase 4**: Background Removal (T018) — rembg subject isolation
   - **Phase 5**: Segmentation (T019) — motion analysis, keypose selection
@@ -32,13 +32,13 @@ Wire all pipeline phases into a single `run` command that orchestrates the full 
   - Create a minimal session with video paths populated
 - **Pipeline overview display at start**:
   - Table showing which phases will run, with checkmarks for already-completed phases
-  - Estimated cost for AI-dependent phases (Phase 0 character research, Phase 1 reference images, Phase 2 video generation)
+  - Estimated cost for AI-dependent phases (Phase 0 game research via Claude API)
   - Total estimated time based on animation count
 - **Pipeline summary display at end**:
   - Total frames extracted, refined, and exported
   - Number of animations and spritesheets generated
   - File sizes: individual spritesheets, total, ZIP
-  - Total API cost accumulated across all phases
+  - Total API cost (Claude research only — Grok generation is manual/external)
   - Total elapsed time (wall clock)
   - Path to output ZIP
 - **Rich live display** during execution:
